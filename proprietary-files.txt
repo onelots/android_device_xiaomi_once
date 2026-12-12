@@ -1,5 +1,5 @@
 ## All blobs from this list, unless pinned and noted as otherwise,
-## are from once (blob list inherited from beast; TODO regenerate from once A9 dump).
+## are from Xiaomi/once/once:9/PI/3934:user/release-keys.
 
 ## Droidlogic
 vendor/etc/permissions/droidlogic.software.core.xml
