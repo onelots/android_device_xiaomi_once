@@ -3,19 +3,19 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-DEVICE_PATH := device/google/beast
+DEVICE_PATH := device/xiaomi/once
 
 ## Bootloader
-TARGET_BOOTLOADER_BOARD_NAME := Beast
+TARGET_BOOTLOADER_BOARD_NAME := once
 
 ## DTB
-TARGET_DTB_NAME := gxl_s905x_beast
+TARGET_DTB_NAME := gxl_s905x_once
 TARGET_DTBO_NAME := android_overlay_dt
 BOARD_KERNEL_SEPARATED_DTBO := true
 
 ## Kernel
-TARGET_KERNEL_PLATFORM_TARGET := beast
-TARGET_KERNEL_SOURCE := vendor/google/beast-build
+TARGET_KERNEL_PLATFORM_TARGET := once
+TARGET_KERNEL_SOURCE := vendor/xiaomi/once-build
 
 ## Kernel Modules
 BOOT_KERNEL_MODULES := $(strip $(shell cat $(DEVICE_PATH)/vendor_boot.modules.load))
@@ -44,4 +44,4 @@ WIFI_DRIVER_SOCKET_IFACE := wlan0
 include device/amlogic/gx-common/BoardConfigCommon.mk
 
 ## Include the proprietary BoardConfig makefile
-include vendor/google/beast/BoardConfigVendor.mk
+include vendor/xiaomi/once/BoardConfigVendor.mk
