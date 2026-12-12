@@ -1,18 +1,14 @@
-[  
+[
   {
     "repository": "android_device_amlogic_gx-common",
     "target_path": "device/amlogic/gx-common"
   },
   {
-    "repository": "android_kernel_google_beast-build",
-    "target_path": "kernel/platform/kernel-5.15/vendor/google/beast-build"
+    "repository": "android_kernel_xiaomi_once-build",
+    "target_path": "kernel/platform/kernel-5.15/vendor/xiaomi/once-build"
   },
   {
-    "repository": "android_kernel_amlogic_realtek-drivers_8822bs",
-    "target_path": "kernel/platform/kernel-5.15/vendor/amlogic/realtek-drivers/8822bs"
-  },
-  {
-    "repository": "android_hardware_realtek",
-    "target_path": "hardware/realtek"
+    "repository": "android_hardware_xiaomi",
+    "target_path": "hardware/xiaomi"
   }
 ]

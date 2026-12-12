@@ -1,8 +1,8 @@
 ## Attestation
-ro.product.device_for_attestation=adt2
+ro.product.device_for_attestation=once
 
 ## Bluetooth
-bluetooth.device.default_name=ADT-2
+bluetooth.device.default_name=Mi Box
 bluetooth.profile.a2dp.sink.enabled=false
 bluetooth.profile.avrcp.controller.enabled=false
 bluetooth.profile.hfp.ag.enabled=false

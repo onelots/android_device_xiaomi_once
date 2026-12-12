@@ -16,17 +16,17 @@ $(call inherit-product, vendor/lineage/config/common_full_tv.mk)
 $(call inherit-product, $(LOCAL_PATH)/device.mk)
 
 ## Device identifier. This must come after all inclusions
-PRODUCT_BRAND := Google
-PRODUCT_DEVICE := beast
-PRODUCT_GMS_CLIENTID_BASE := android-beast-tv
-PRODUCT_MANUFACTURER := SEI Robotics
-PRODUCT_MODEL := ADT-2
-PRODUCT_NAME := lineage_beast
+PRODUCT_BRAND := Xiaomi
+PRODUCT_DEVICE := once
+PRODUCT_GMS_CLIENTID_BASE := android-once-tv
+PRODUCT_MANUFACTURER := Xiaomi
+PRODUCT_MODEL := MIBOX3
+PRODUCT_NAME := lineage_once
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    BuildDesc="adt3-user 13 TTT1.230205.001 9565391 release-keys" \
-    BuildFingerprint=ADT-3/adt3/adt3:13/TTT1.230205.001/9565391:user/release-keys \
-    DeviceName=adt2 \
-    DeviceProduct=adt2 \
-    SystemDevice=adt2 \
-    SystemName=adt2
+    BuildDesc="once-user 9 PI 3934 release-keys" \
+    BuildFingerprint=Xiaomi/once/once:9/PI/3934:user/release-keys \
+    DeviceName=once \
+    DeviceProduct=once \
+    SystemDevice=once \
+    SystemName=once

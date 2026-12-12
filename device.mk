@@ -10,7 +10,7 @@ include hardware/realtek/rtkbt/rtkbt.mk
 ## Init
 PRODUCT_PACKAGES += \
     init.amlogic.wifi_buildin.rc \
-    init.recovery.beast.rc
+    init.recovery.once.rc
 
 ## Keylayout (IR)
 PRODUCT_COPY_FILES += \
@@ -31,4 +31,4 @@ include hardware/realtek/wlan/wlan.mk
 $(call inherit-product, device/amlogic/gx-common/gx.mk)
 
 ## Inherit from the proprietary files makefile
-$(call inherit-product, vendor/google/beast/beast-vendor.mk)
+$(call inherit-product, vendor/xiaomi/once/once-vendor.mk)
