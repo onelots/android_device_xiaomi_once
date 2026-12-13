@@ -42,6 +42,12 @@ WIFI_DRIVER_SOCKET_IFACE := wlan0
 
 ## SELinux (DNM: permissive while bringing up; policies incomplete)
 BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
+
+# DNM: bringup debug. Route the kernel log to the framebuffer
+# console (tty0) on top of the serial port, and stop the kernel from
+# hiding or rate-limiting messages, so a box with no serial port and
+# a blank screen still shows where boot dies.
+BOARD_KERNEL_CMDLINE += console=tty0 ignore_loglevel printk.devkmsg=on
 SELINUX_IGNORE_NEVERALLOWS := true
 
 ## Include the common tree BoardConfig makefile
