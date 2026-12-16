@@ -30,3 +30,18 @@ service once-fbremap /system/bin/sh -c "n=0; while [ ! -e /dev/graphics/fb1 ] &&
 
 on property:init.svc.recovery=running && property:once.fbremap.done=
     start once-fbremap
+
+# BLE remote: scan Xiaomi "MI RC" advertisements and inject UP/DOWN/OK so the
+# recovery menu is navigable without a cable or pairing. aml_bt (from
+# amlogic-wireless.ko, see vendor_boot.modules.load) powers the Broadcom
+# controller on ttyS1 and exposes rfkill0; the scanner never connects or bonds,
+# so it leaves the main-OS pairing untouched.
+service ble-remote-input /sbin/ble-remote-scanner
+    oneshot
+    user root
+    group root
+    seclabel u:r:recovery:s0
+    stdio_to_kmsg
+
+on property:init.svc.recovery=running
+    start ble-remote-input
