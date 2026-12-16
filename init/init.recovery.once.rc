@@ -8,3 +8,25 @@
 # and the u-boot mode and leaves the OSD scaler set for the other one.
 on init
     setprop ro.vendor.platform.support.4k false
+
+# Recovery display fixup, done by once-fbremap once recovery is up:
+#  1. minui opens the hardcoded /dev/graphics/fb0, which on this box is
+#     the simple-framebuffer (kernel fbcon debug surface), NOT the
+#     scanned-out plane. The live plane is the Amlogic OSD, fb1. Repoint
+#     the fb0 node at fb1 and restart minui so it reopens it there.
+#  2. Recovery inherits u-boot's half-rate HDMI PLL (M=123) via the
+#     "already display in uboot" path, so the signal is out of range
+#     until a real modeset. Re-writing the current mode forces
+#     set_gxl_hpll_clk_out (PLL -> 5.94GHz).
+# init's own domain cannot exec a shell (SELinux) so this is a su:s0
+# service. $ is doubled so init passes a literal $ to the shell: a bare
+# $name is a fatal "deprecated syntax" error in R+ init.
+service once-fbremap /system/bin/sh -c "n=0; while [ ! -e /dev/graphics/fb1 ] && [ $$n -lt 30 ]; do sleep 1; n=$$((n+1)); done; rm -f /dev/graphics/fb0; ln -s /dev/graphics/fb1 /dev/graphics/fb0; setprop once.fbremap.done 1; setprop ctl.restart recovery; sleep 3; m=$$(cat /sys/class/display/mode); echo $$m > /sys/class/display/mode; sleep 1; echo $$m > /sys/class/display/mode"
+    seclabel u:r:su:s0
+    user root
+    group root system graphics
+    disabled
+    oneshot
+
+on property:init.svc.recovery=running && property:once.fbremap.done=
+    start once-fbremap
