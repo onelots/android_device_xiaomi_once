@@ -5,6 +5,9 @@
 
 DEVICE_PATH := device/xiaomi/once
 
+## Bootanimation
+TARGET_BOOTANIMATION_HALF_RES := false
+
 ## Bootloader
 TARGET_BOOTLOADER_BOARD_NAME := once
 
