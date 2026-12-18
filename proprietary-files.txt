@@ -1,6 +1,10 @@
 ## All blobs from this list, unless pinned and noted as otherwise,
 ## are from Xiaomi/once/once:9/PI/3934:user/release-keys.
 
+## Bluetooth
+vendor/etc/bluetooth/BCM4345C0.hcd
+vendor/etc/bluetooth/BCM4345C5.hcd
+
 ## Droidlogic
 vendor/etc/permissions/droidlogic.software.core.xml
 vendor/framework/droidlogic.jar

@@ -4,3 +4,8 @@
 //
 
 soong_namespace {}
+
+filegroup {
+    name: "once-libbt-vnd-config",
+    srcs: ["configs/bluetooth/vnd_once.txt"],
+}

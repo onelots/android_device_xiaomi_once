@@ -4,8 +4,10 @@
 #
 
 ## Bluetooth
-BOARD_HAVE_BLUETOOTH_RTK_TV := true
-include hardware/realtek/rtkbt/rtkbt.mk
+$(call soong_config_set,brcm_libbt,custom_bt_config,//device/xiaomi/once:once-libbt-vnd-config)
+
+PRODUCT_PACKAGES += \
+    libbt-vendor
 
 ## Init
 PRODUCT_PACKAGES += \
@@ -27,6 +29,7 @@ PRODUCT_PACKAGES += \
 ## Soong Namespaces
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
+    hardware/broadcom/libbt \
     hardware/xiaomi
 
 ## Wi-Fi
