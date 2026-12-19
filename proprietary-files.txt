@@ -4,6 +4,7 @@
 ## Bluetooth
 vendor/etc/bluetooth/BCM4345C0.hcd
 vendor/etc/bluetooth/BCM4345C5.hcd
+vendor/etc/bluetooth/bt_rc_name.conf
 
 ## Droidlogic
 vendor/etc/permissions/droidlogic.software.core.xml
