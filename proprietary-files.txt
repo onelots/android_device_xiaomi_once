@@ -13,6 +13,8 @@ vendor/etc/wifi/buildin/nvram_ap6255.txt:vendor/lib/firmware/brcm/brcmfmac43455-
 ## Droidlogic
 vendor/etc/permissions/droidlogic.software.core.xml
 vendor/framework/droidlogic.jar
+vendor/lib/libsystemcontrol_jni.so
+vendor/lib/libsystemcontrolclient.so
 vendor/priv-app/droidlogic-res/droidlogic-res.apk
 
 ## TEE

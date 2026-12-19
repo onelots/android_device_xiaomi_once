@@ -20,7 +20,9 @@ namespace_imports = [
 
 blob_fixups: blob_fixups_user_type = {
     'vendor/etc/init/tee-supplicant.rc': blob_fixup()
-        .regex_replace('/vendor/lib/', '/vendor/lib/modules/')
+        .regex_replace('/vendor/lib/', '/vendor/lib/modules/'),
+    'vendor/lib/libsystemcontrolclient.so': blob_fixup()
+        .remove_needed('libhidltransport.so'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
