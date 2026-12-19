@@ -37,6 +37,12 @@ BOARD_SYSTEMIMAGE_PARTITION_SIZE := 1342177280
 BOARD_VENDORIMAGE_PARTITION_SIZE := 104857600
 BOARD_ODMIMAGE_PARTITION_SIZE := 20971520
 
+# Keep stock /dev/dtb untouched by OTAs. This box boots through the stock-u-boot
+# secure-boot bypass, which depends on the stock signed dtb (partition table +
+# display). Writing the LineageOS kernel FDT to /dev/dtb bricks it, so exclude
+# the dtb from the OTA RADIO images (see device/amlogic/common/build/tasks/dtb.mk).
+TARGET_OTA_SKIP_DTB := true
+
 ## Properties
 TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
 
