@@ -30,7 +30,12 @@ BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(BOOT_KERNEL_MODULES)
 
 ## Partitions
 BOARD_SYSTEMIMAGE_PARTITION_SIZE := 1342177280
-BOARD_VENDORIMAGE_PARTITION_SIZE := 268435456
+# Match the device DT partition table: vendor is 100 MiB and odm is
+# 20 MiB on this eMMC. The previous vendor size and the gx-common odm
+# default (128 MiB) were larger than the partitions, so the built
+# images overflowed them and could not be flashed.
+BOARD_VENDORIMAGE_PARTITION_SIZE := 104857600
+BOARD_ODMIMAGE_PARTITION_SIZE := 20971520
 
 ## Properties
 TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
