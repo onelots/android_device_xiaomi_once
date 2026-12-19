@@ -3,5 +3,15 @@
 ## SPDX-License-Identifier: Apache-2.0
 ##
 
+on init
+    # brcmfmac asks the kernel for its firmware and board nvram (brcm/...),
+    # and the kernel does not look in /vendor/lib/firmware by itself.
+    write /sys/module/firmware_class/parameters/path /vendor/lib/firmware
+
 on boot
-    insmod /vendor/lib/modules/8822bs.ko rtw_country_code=US ifname=wlan0 if2name=p2p0
+    # Power the chip and probe its SDIO card, as the vendor Wi-Fi HAL did.
+    # Otherwise the card only shows up once the BT HAL powers the shared
+    # chip, after the framework has given up on Wi-Fi.
+    write /sys/class/aml_wifi/power 1
+    insmod /vendor/lib/modules/brcmutil.ko
+    insmod /vendor/lib/modules/brcmfmac.ko

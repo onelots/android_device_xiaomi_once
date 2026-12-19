@@ -36,11 +36,9 @@ BOARD_VENDORIMAGE_PARTITION_SIZE := 268435456
 TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
 
 ## Wi-Fi
-BOARD_WLAN_DEVICE := realtek
-BOARD_WPA_SUPPLICANT_DRIVER := NL80211
-WPA_SUPPLICANT_VERSION := VER_0_8_X
-BOARD_HOSTAPD_PRIVATE_LIB := lib_driver_cmd_rtl
-BOARD_WPA_SUPPLICANT_PRIVATE_LIB := lib_driver_cmd_rtl
+# brcmfmac has no Android vendor extensions: use the emulator's Wi-Fi HAL,
+# which only speaks plain nl80211.
+BOARD_WLAN_DEVICE := emulator
 WIFI_DRIVER_SOCKET_IFACE := wlan0
 
 ## Include the common tree BoardConfig makefile

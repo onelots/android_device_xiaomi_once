@@ -32,9 +32,6 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/broadcom/libbt \
     hardware/xiaomi
 
-## Wi-Fi
-include hardware/realtek/wlan/wlan.mk
-
 ## Inherit from the common tree product makefile
 $(call inherit-product, device/amlogic/gx-common/gx.mk)
 

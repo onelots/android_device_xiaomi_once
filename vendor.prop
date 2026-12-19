@@ -29,4 +29,4 @@ ro.minui.blacklist_input_devices=cec_input,ir_keypad_common,ir_keypad0_0,ir_keyp
 ro.soc.model=AMLS905X
 
 ## Wi-Fi
-vendor.wifi_name=rtl
+vendor.wifi_name=bcm
