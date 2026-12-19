@@ -10,6 +10,9 @@ TARGET_BOOTANIMATION_HALF_RES := false
 
 ## Bootloader
 TARGET_BOOTLOADER_BOARD_NAME := once
+# The stock bootloader is bypassed and passes no AVB state
+BOARD_KERNEL_CMDLINE += androidboot.vbmeta.device_state=unlocked
+BOARD_KERNEL_CMDLINE += androidboot.verifiedbootstate=orange
 
 ## DTB
 TARGET_DTB_NAME := gxl_s905x_once

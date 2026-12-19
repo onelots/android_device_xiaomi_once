@@ -37,12 +37,6 @@ PRODUCT_PACKAGES += \
     init.once.wifi_nvram.sh \
     once_wifi_nvram_symlink
 
-# The stock-u-boot secure-boot bypass boots our signed boot.img but passes no
-# androidboot.vbmeta.* state, so first-stage init AVB-verifies system/vendor/odm,
-# fails and reboots. gx-common selects a no-AVB fstab when TARGET_HAS_TEE=false.
-# Set it BEFORE the gx.mk inherit so gx.mk reads it.
-TARGET_HAS_TEE := false
-
 ## Inherit from the common tree product makefile
 $(call inherit-product, device/amlogic/gx-common/gx.mk)
 
