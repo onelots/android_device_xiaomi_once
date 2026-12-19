@@ -32,6 +32,11 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/broadcom/libbt \
     hardware/xiaomi
 
+## Wi-Fi
+PRODUCT_PACKAGES += \
+    init.once.wifi_nvram.sh \
+    once_wifi_nvram_symlink
+
 ## Inherit from the common tree product makefile
 $(call inherit-product, device/amlogic/gx-common/gx.mk)
 

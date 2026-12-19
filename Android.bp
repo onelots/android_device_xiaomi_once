@@ -17,3 +17,10 @@ prebuilt_etc {
     vendor: true,
     licenses: ["external_wpa_supplicant_8_license"],
 }
+
+install_symlink {
+    name: "once_wifi_nvram_symlink",
+    installed_location: "lib/firmware/brcm/brcmfmac43455-sdio.txt",
+    symlink_target: "/data/vendor/wifi/brcmfmac43455-sdio.txt",
+    soc_specific: true,
+}

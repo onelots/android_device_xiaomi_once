@@ -8,6 +8,12 @@ on init
     # and the kernel does not look in /vendor/lib/firmware by itself.
     write /sys/module/firmware_class/parameters/path /vendor/lib/firmware
 
+on post-fs-data
+    # The board nvram is written with this unit's MAC address, see
+    # init.once.wifi_nvram.sh.
+    mkdir /data/vendor/wifi 0770 wifi wifi
+    exec_start vendor.wifi_nvram
+
 on boot
     # Power the chip and probe its SDIO card, as the vendor Wi-Fi HAL did.
     # Otherwise the card only shows up once the BT HAL powers the shared
@@ -15,3 +21,9 @@ on boot
     write /sys/class/aml_wifi/power 1
     insmod /vendor/lib/modules/brcmutil.ko
     insmod /vendor/lib/modules/brcmfmac.ko
+
+service vendor.wifi_nvram /vendor/bin/init.once.wifi_nvram.sh
+    user wifi
+    group wifi
+    oneshot
+    disabled

@@ -16,3 +16,9 @@ prebuilt_etc {
     sub_dir: "init",
     recovery: true,
 }
+
+sh_binary {
+    name: "init.once.wifi_nvram.sh",
+    src: "init.once.wifi_nvram.sh",
+    vendor: true,
+}
