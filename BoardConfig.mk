@@ -55,5 +55,18 @@ WIFI_DRIVER_SOCKET_IFACE := wlan0
 ## Include the common tree BoardConfig makefile
 include device/amlogic/gx-common/BoardConfigCommon.mk
 
+# Sign boot.img like recovery. On this secure-boot box we boot unsigned images
+# through the stock-u-boot staged-bootm bypass, which skips aml_sec_boot_check
+# but NOT the vbmeta public-key check. recovery.img is signed (BOARD_AVB_RECOVERY_*
+# in device/amlogic/common/BoardConfigAmlogic.mk) and boots fine; boot.img had no
+# BOARD_AVB_BOOT_* so its vbmeta was algorithm NONE (no embedded key) and the
+# bootloader halted with "aml log: no key found / fail 1627". Mirror recovery so
+# boot.img carries a key the bootloader accepts. After the gx-common include so
+# AVB_CUSTOM_* are defined.
+BOARD_AVB_BOOT_KEY_PATH := $(AVB_CUSTOM_KEY_PATH)
+BOARD_AVB_BOOT_ALGORITHM := $(AVB_CUSTOM_ALGORITHM)
+BOARD_AVB_BOOT_ROLLBACK_INDEX := 0
+BOARD_AVB_BOOT_ROLLBACK_INDEX_LOCATION := 3
+
 ## Include the proprietary BoardConfig makefile
 include vendor/xiaomi/once/BoardConfigVendor.mk
