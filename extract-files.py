@@ -21,6 +21,10 @@ namespace_imports = [
 blob_fixups: blob_fixups_user_type = {
     'vendor/etc/init/tee-supplicant.rc': blob_fixup()
         .regex_replace('/vendor/lib/', '/vendor/lib/modules/'),
+    'vendor/lib/hw/keystore.amlogic.so': blob_fixup()
+        .replace_needed('libkeymaster_messages.so', 'libkeymaster_messages-v28.so'),
+    'vendor/lib/libkeymaster_messages-v28.so': blob_fixup()
+        .fix_soname(),
     'vendor/lib/libsystemcontrolclient.so': blob_fixup()
         .remove_needed('libhidltransport.so'),
 }  # fmt: skip

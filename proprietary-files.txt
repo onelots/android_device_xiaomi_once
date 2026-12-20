@@ -17,6 +17,10 @@ vendor/lib/libsystemcontrol_jni.so
 vendor/lib/libsystemcontrolclient.so
 vendor/priv-app/droidlogic-res/droidlogic-res.apk
 
+## Keymaster
+system/lib/vndk-28/libkeymaster_messages.so:vendor/lib/libkeymaster_messages-v28.so
+vendor/lib/hw/keystore.amlogic.so
+
 ## TEE
 vendor/bin/tee-supplicant
 vendor/bin/tee_preload_fw
