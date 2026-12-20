@@ -10,13 +10,6 @@ vendor/etc/bluetooth/bt_rc_name.conf
 vendor/etc/wifi/buildin/fw_bcm43455c0_ag.bin:vendor/lib/firmware/brcm/brcmfmac43455-sdio.bin
 vendor/etc/wifi/buildin/nvram_ap6255.txt
 
-## Droidlogic
-vendor/etc/permissions/droidlogic.software.core.xml
-vendor/framework/droidlogic.jar
-vendor/lib/libsystemcontrol_jni.so
-vendor/lib/libsystemcontrolclient.so
-vendor/priv-app/droidlogic-res/droidlogic-res.apk
-
 ## Keymaster
 system/lib/vndk-28/libkeymaster_messages.so:vendor/lib/libkeymaster_messages-v28.so
 vendor/lib/hw/keystore.amlogic.so

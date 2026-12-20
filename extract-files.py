@@ -25,8 +25,6 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libkeymaster_messages.so', 'libkeymaster_messages-v28.so'),
     'vendor/lib/libkeymaster_messages-v28.so': blob_fixup()
         .fix_soname(),
-    'vendor/lib/libsystemcontrolclient.so': blob_fixup()
-        .remove_needed('libhidltransport.so'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
