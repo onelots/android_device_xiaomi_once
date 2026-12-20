@@ -1,0 +1,10 @@
+##
+## SPDX-FileCopyrightText: The LineageOS Project
+## SPDX-License-Identifier: Apache-2.0
+##
+
+on post-fs
+    # The keymaster TA needs the supplicant and /mnt/vendor/tee before
+    # vold unlocks FBE in post-fs-data.
+    restorecon_recursive /mnt/vendor/tee
+    start tee_supplicant

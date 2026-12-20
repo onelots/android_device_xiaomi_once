@@ -12,6 +12,7 @@ PRODUCT_PACKAGES += \
 ## Init
 PRODUCT_PACKAGES += \
     init.amlogic.wifi_buildin.rc \
+    init.once.rc \
     init.recovery.once.rc
 
 ## Keylayout
