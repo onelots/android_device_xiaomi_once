@@ -24,3 +24,9 @@ install_symlink {
     symlink_target: "/dev/wifi_nvram/brcmfmac43455-sdio.txt",
     soc_specific: true,
 }
+
+vintf_fragment {
+    name: "android.hardware.keymaster@3.0-service.once.xml",
+    src: "vintf/android.hardware.keymaster@3.0-service.xml",
+    vendor: true,
+}
