@@ -9,6 +9,11 @@ $(call soong_config_set,brcm_libbt,custom_bt_config,//device/xiaomi/once:once-li
 PRODUCT_PACKAGES += \
     libbt-vendor
 
+## DRM
+PRODUCT_PACKAGES += \
+    liboemcrypto_shim \
+    libsecmem_shim
+
 ## Init
 PRODUCT_PACKAGES += \
     init.amlogic.wifi_buildin.rc \
@@ -33,6 +38,7 @@ PRODUCT_PACKAGES += \
 ## Soong Namespaces
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
+    device/amlogic/gx-common/compat/drm \
     hardware/broadcom/libbt \
     hardware/xiaomi
 

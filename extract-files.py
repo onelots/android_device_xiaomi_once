@@ -15,6 +15,7 @@ from extract_utils.main import (
 )
 
 namespace_imports = [
+    'device/amlogic/gx-common/compat/drm',
     'vendor/amlogic/gx-common',
 ]
 
@@ -25,6 +26,10 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libkeymaster_messages.so', 'libkeymaster_messages-v28.so'),
     'vendor/lib/libkeymaster_messages-v28.so': blob_fixup()
         .fix_soname(),
+    'vendor/lib/liboemcrypto_vendor.so': blob_fixup()
+        .fix_soname(),
+    'vendor/lib/libsecmem.so': blob_fixup()
+        .add_needed('libsecmem_shim.so'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
