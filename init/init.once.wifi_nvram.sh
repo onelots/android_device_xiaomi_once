@@ -8,7 +8,7 @@
 # for brcmfmac to load through the vendor firmware symlink.
 
 src=/vendor/etc/wifi/buildin/nvram_ap6255.txt
-dst=/data/vendor/wifi/brcmfmac43455-sdio.txt
+dst=/dev/wifi_nvram/brcmfmac43455-sdio.txt
 mac=$(getprop ro.boot.wifimac)
 
 case "$mac" in

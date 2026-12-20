@@ -8,10 +8,11 @@ on init
     # and the kernel does not look in /vendor/lib/firmware by itself.
     write /sys/module/firmware_class/parameters/path /vendor/lib/firmware
 
-on post-fs-data
+on early-boot
     # The board nvram is written with this unit's MAC address, see
-    # init.once.wifi_nvram.sh.
-    mkdir /data/vendor/wifi 0770 wifi wifi
+    # init.once.wifi_nvram.sh. Keep it on tmpfs: the kernel firmware
+    # loader may not read vendor data files.
+    mkdir /dev/wifi_nvram 0755 wifi wifi
     exec_start vendor.wifi_nvram
 
 on boot
