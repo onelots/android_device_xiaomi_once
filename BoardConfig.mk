@@ -46,6 +46,10 @@ BOARD_ODMIMAGE_PARTITION_SIZE := 20971520
 # the dtb from the OTA RADIO images (see device/amlogic/common/build/tasks/dtb.mk).
 TARGET_OTA_SKIP_DTB := true
 
+## Logo
+# The bootloader draws the logo at 24 bpp
+LOGO_FILES_OVERRIDE := $(DEVICE_PATH)/logo
+
 ## Properties
 TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
 
