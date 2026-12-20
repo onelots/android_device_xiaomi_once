@@ -11,6 +11,13 @@ filegroup {
 }
 
 prebuilt_etc {
+    name: "unavailable_keystore_features.xml",
+    src: "configs/permissions/unavailable_keystore_features.xml",
+    sub_dir: "permissions",
+    vendor: true,
+}
+
+prebuilt_etc {
     name: "wpa_supplicant.conf",
     src: ":wpa_supplicant_conf_gen",
     sub_dir: "wifi",

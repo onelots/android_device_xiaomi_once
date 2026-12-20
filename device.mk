@@ -27,7 +27,8 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.keymaster@3.0-impl \
     android.hardware.keymaster@3.0-service \
-    android.hardware.keymaster@3.0-service.once.xml
+    android.hardware.keymaster@3.0-service.once.xml \
+    unavailable_keystore_features.xml
 
 ## Soong Namespaces
 PRODUCT_SOONG_NAMESPACES += \
