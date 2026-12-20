@@ -49,6 +49,9 @@ TARGET_OTA_SKIP_DTB := true
 ## Properties
 TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
 
+## SELinux
+BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
+
 ## Wi-Fi
 # brcmfmac has no Android vendor extensions: use the emulator's Wi-Fi HAL,
 # which only speaks plain nl80211.

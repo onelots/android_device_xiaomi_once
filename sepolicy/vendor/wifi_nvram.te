@@ -1,0 +1,13 @@
+type wifi_nvram, domain;
+type wifi_nvram_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(wifi_nvram)
+
+allow wifi_nvram vendor_shell_exec:file rx_file_perms;
+allow wifi_nvram vendor_toolbox_exec:file rx_file_perms;
+
+allow wifi_nvram wifi_nvram_device:dir rw_dir_perms;
+allow wifi_nvram wifi_nvram_device:file create_file_perms;
+
+# ro.boot.wifimac
+get_prop(wifi_nvram, bootloader_prop)

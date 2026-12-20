@@ -1,0 +1,3 @@
+# brcmfmac board nvram
+allow kernel wifi_nvram_device:dir search;
+allow kernel wifi_nvram_device:file { open read };

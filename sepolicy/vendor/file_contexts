@@ -1,0 +1,4 @@
+# Wi-Fi
+/dev/wifi_nvram(/.*)?                       u:object_r:wifi_nvram_device:s0
+
+/vendor/bin/init\.once\.wifi_nvram\.sh      u:object_r:wifi_nvram_exec:s0
